@@ -20,6 +20,10 @@ export const brand = {
   magenta: "#FF006E",
   /** Deepened magenta for text on a light magenta-tinted surface. */
   magentaDeep: "#B0004D",
+  /** Fluo orange — warm primary option (vivid, but low contrast on white). */
+  orange: "#FF5F1F",
+  /** Deepened orange for text on white / a light orange-tinted surface. */
+  orangeDeep: "#C2410C",
   yellow: "#F9F002",
   cyan: "#00F5FF",
   /** Supporting accent (chart-5 / "Archivé" badge) — not a core neon. */
@@ -27,23 +31,22 @@ export const brand = {
 } as const;
 
 /**
- * Semantic accent roles. Re-theme the whole brand from this block — every inline
- * component reads from it rather than a hardcoded neon.
- *
- * To switch primary to magenta, swap the three `primary*` lines to:
- *   primary: brand.magenta, primaryOn: "#0a0a0a", primaryDeep: brand.magentaDeep
- * (note: magenta is ~3.5:1 on white — below AA for small text — and collides
- * with the magenta `--destructive` colour in theme.css.)
+ * Primary accent, resolved per theme mode (see `accents(isDark)`):
+ *  - light → electric violet (legible on white, ~5:1 / AA)
+ *  - dark  → fluo orange (glows on the near-black background)
+ * `on` is the text/ink placed on the primary colour; `deep` is a darkened
+ * variant for primary-coloured text on a light tinted surface.
+ * Re-theme either mode by editing its block here.
  */
 export const accent = {
-  primary: brand.violet,
-  /** Text/ink placed ON the primary colour (picked for contrast: white on violet, dark on magenta). */
-  primaryOn: "#ffffff",
-  /** Deepened primary for text sitting on a light primary-tinted surface. */
-  primaryDeep: brand.violetDeep,
+  light: { primary: brand.violet, on: "#ffffff", deep: brand.violetDeep },
+  dark: { primary: brand.orange, on: "#0a0a0a", deep: brand.orangeDeep },
   /** Secondary accent: the neon green. Success states, highlights, dark-mode glow. */
   secondary: brand.green,
 } as const;
+
+/** Resolve the primary-accent set for the active mode. `useTheme()` exposes `isDark`. */
+export const accents = (isDark: boolean) => (isDark ? accent.dark : accent.light);
 
 /** Font families, ready to drop straight into a `fontFamily` style. */
 export const font = {
@@ -95,7 +98,7 @@ export const neutrals = (isDark: boolean) => (isDark ? neutral.dark : neutral.li
 
 /**
  * Build an `rgba()` string from a hex colour and an alpha (0–1). Used to derive
- * brand-tinted glows/scrims from a single source, e.g. `withAlpha(accent.primary, 0.08)`.
+ * brand-tinted glows/scrims from a single source, e.g. `withAlpha(accents(isDark).primary, 0.08)`.
  */
 export function withAlpha(hex: string, alpha: number): string {
   const h = hex.replace("#", "");

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useTheme } from "./ThemeContext";
-import { accent, brand, font, neutral, neutrals, withAlpha } from "../theme/tokens";
+import { accent, accents, brand, font, neutral, neutrals, withAlpha } from "../theme/tokens";
 
 function NeonButton({
   children,
-  color = accent.primary,
+  color = accent.light.primary,
   variant = "filled",
   size = "md",
   disabled = false,
@@ -97,7 +97,7 @@ function NeonButton({
   );
 }
 
-function NeonBadge({ children, color = accent.primary }: { children: React.ReactNode; color?: string }) {
+function NeonBadge({ children, color = accent.light.primary }: { children: React.ReactNode; color?: string }) {
   const { isDark } = useTheme();
   return (
     <span
@@ -148,15 +148,15 @@ function NeonInput({ placeholder, label }: { placeholder: string; label?: string
           width: "100%",
           backgroundColor: isDark ? neutral.dark.surface2 : neutral.light.bg,
           color: neutrals(isDark).ink,
-          border: `1px solid ${focused ? accent.primary : neutrals(isDark).border}`,
+          border: `1px solid ${focused ? accents(isDark).primary : neutrals(isDark).border}`,
           borderRadius: "3px",
           padding: "10px 14px",
           outline: "none",
           transition: "border-color 0.15s ease, box-shadow 0.15s ease",
           boxShadow: focused
             ? isDark
-              ? `0 0 0 2px ${withAlpha(accent.primary, 0.12)}`
-              : `0 0 0 3px ${withAlpha(accent.primary, 0.15)}`
+              ? `0 0 0 2px ${withAlpha(accents(isDark).primary, 0.12)}`
+              : `0 0 0 3px ${withAlpha(accents(isDark).primary, 0.15)}`
             : "none",
         }}
       />
@@ -168,7 +168,7 @@ function NeonCard({
   title,
   label,
   description,
-  accentColor = accent.primary,
+  accentColor = accent.light.primary,
   tag,
 }: {
   title: string;
@@ -272,7 +272,7 @@ export function ComponentsSection() {
         <div className="mb-16">
           <span
             className="text-xs tracking-widest uppercase mb-3 block"
-            style={{ fontFamily: font.mono, color: accent.primary }}
+            style={{ fontFamily: font.mono, color: accents(isDark).primary }}
           >
             04 — Composants
           </span>
@@ -290,7 +290,7 @@ export function ComponentsSection() {
           <SectionLabel>Boutons</SectionLabel>
           <div className="space-y-5">
             <div className="flex flex-wrap gap-4 items-center">
-              <NeonButton color={accent.primary} variant="filled">Primaire</NeonButton>
+              <NeonButton color={accents(isDark).primary} variant="filled">Primaire</NeonButton>
               <NeonButton color={brand.magenta} variant="filled">Accent</NeonButton>
               <NeonButton color={brand.yellow} variant="filled">Highlight</NeonButton>
               <NeonButton color={brand.cyan} variant="filled">Info</NeonButton>
@@ -301,11 +301,11 @@ export function ComponentsSection() {
               <NeonButton color={brand.cyan} variant="outline">Outline Cyan</NeonButton>
             </div>
             <div className="flex flex-wrap gap-4 items-center">
-              <NeonButton color={accent.primary} variant="filled" size="sm">Petit</NeonButton>
-              <NeonButton color={accent.primary} variant="filled" size="md">Moyen</NeonButton>
-              <NeonButton color={accent.primary} variant="filled" size="lg">Grand</NeonButton>
-              <NeonButton color={accent.primary} variant="ghost">Ghost</NeonButton>
-              <NeonButton color={accent.primary} variant="filled" disabled>Désactivé</NeonButton>
+              <NeonButton color={accents(isDark).primary} variant="filled" size="sm">Petit</NeonButton>
+              <NeonButton color={accents(isDark).primary} variant="filled" size="md">Moyen</NeonButton>
+              <NeonButton color={accents(isDark).primary} variant="filled" size="lg">Grand</NeonButton>
+              <NeonButton color={accents(isDark).primary} variant="ghost">Ghost</NeonButton>
+              <NeonButton color={accents(isDark).primary} variant="filled" disabled>Désactivé</NeonButton>
             </div>
           </div>
         </div>
@@ -343,7 +343,7 @@ export function ComponentsSection() {
               title="Développement Web"
               tag="WordPress"
               description="Sites vitrine, e-commerce, plugins sur mesure et intégrations API pour tous les business."
-              accentColor={accent.primary}
+              accentColor={accents(isDark).primary}
             />
             <NeonCard
               label="Service 02"
