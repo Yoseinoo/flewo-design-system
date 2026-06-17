@@ -1,43 +1,45 @@
 import { useTheme } from "./ThemeContext";
 import { Logo, LogoMark } from "./Logo";
+import { brand, font, neutral, neutrals } from "../theme/tokens";
 
 const colorVariants = [
-  { color: "#39FF14", name: "Vert Neon" },
-  { color: "#FF006E", name: "Magenta Hot" },
-  { color: "#F9F002", name: "Jaune Fluo" },
-  { color: "#00F5FF", name: "Cyan Élec." },
+  { color: brand.green, name: "Vert Neon" },
+  { color: brand.magenta, name: "Magenta Hot" },
+  { color: brand.yellow, name: "Jaune Fluo" },
+  { color: brand.cyan, name: "Cyan Élec." },
 ];
 
 export function LogoShowcase() {
   const { isDark } = useTheme();
-  const fg = isDark ? "#f5f5f5" : "#0a0a0a";
-  const muted = isDark ? "#555555" : "#999999";
-  const cardBg = isDark ? "#141414" : "#f7f7f7";
-  const cardBg2 = isDark ? "#0f0f0f" : "#fafafa";
-  const border = isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(0,0,0,0.08)";
-  const heroBg = isDark ? "#0a0a0a" : "#ffffff";
+  const t = neutrals(isDark);
+  const fg = t.ink;
+  const muted = t.subtle;
+  const cardBg = t.surface;
+  const cardBg2 = t.surfaceAlt;
+  const border = `1px solid ${t.border}`;
+  const heroBg = t.bg;
 
   const variants = [
     { bg: heroBg, label: isDark ? "Sur fond noir" : "Sur fond blanc", border },
-    { bg: "#39FF14", label: "Sur fond vert", border: "none", wordmark: "#0a0a0a" },
-    { bg: isDark ? "#f5f5f5" : "#0a0a0a", label: isDark ? "Sur fond blanc" : "Sur fond noir", border: "none" },
-    { bg: isDark ? "#1c1c1c" : "#efefef", label: "Sur fond surface", border },
+    { bg: brand.green, label: "Sur fond vert", border: "none", wordmark: neutral.light.ink },
+    { bg: isDark ? neutral.dark.ink : neutral.light.ink, label: isDark ? "Sur fond blanc" : "Sur fond noir", border: "none" },
+    { bg: isDark ? neutral.dark.surface2 : neutral.light.surface2, label: "Sur fond surface", border },
   ];
 
   return (
-    <section className="py-20 px-6 md:px-16" style={{ borderTop: `1px solid ${isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)"}` }}>
+    <section className="py-20 px-6 md:px-16" style={{ borderTop: `1px solid ${t.divider}` }}>
       <div className="max-w-6xl mx-auto">
         <div className="mb-12">
           <span
             className="text-xs tracking-widest uppercase mb-3 block"
-            style={{ fontFamily: "'DM Mono', monospace", color: "#39FF14" }}
+            style={{ fontFamily: font.mono, color: brand.green }}
           >
             01 — Logo
           </span>
-          <h2 className="mb-4" style={{ fontFamily: "'Righteous', sans-serif", color: fg }}>
+          <h2 className="mb-4" style={{ fontFamily: font.display, color: fg }}>
             Identité visuelle
           </h2>
-          <p style={{ color: muted, fontFamily: "'Inter', sans-serif", maxWidth: 520 }}>
+          <p style={{ color: muted, fontFamily: font.sans, maxWidth: 520 }}>
             Le logo Flewo combine un{" "}
             <span style={{ color: fg }}>symbole losange</span> avec un{" "}
             <span style={{ color: fg }}>F stylisé</span> évoquant mouvement et énergie,
@@ -64,16 +66,16 @@ export function LogoShowcase() {
                 <Logo
                   size="md"
                   forceColor={
-                    v.bg === "#39FF14"
-                      ? "#0a0a0a"
-                      : v.bg === (isDark ? "#f5f5f5" : "#0a0a0a")
-                      ? isDark ? "#0a0a0a" : "#39FF14"
+                    v.bg === brand.green
+                      ? neutral.light.ink
+                      : v.bg === (isDark ? neutral.dark.ink : neutral.light.ink)
+                      ? isDark ? neutral.light.ink : brand.green
                       : undefined
                   }
                 />
               </div>
               <div className="py-2 px-3" style={{ backgroundColor: cardBg }}>
-                <span style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.7rem", color: muted }}>
+                <span style={{ fontFamily: font.mono, fontSize: "0.7rem", color: muted }}>
                   {v.label}
                 </span>
               </div>
@@ -85,7 +87,7 @@ export function LogoShowcase() {
         <div className="mb-8">
           <div
             className="mb-4"
-            style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.7rem", color: muted, textTransform: "uppercase", letterSpacing: "0.1em" }}
+            style={{ fontFamily: font.mono, fontSize: "0.7rem", color: muted, textTransform: "uppercase", letterSpacing: "0.1em" }}
           >
             Variantes couleur
           </div>
@@ -96,7 +98,7 @@ export function LogoShowcase() {
             {colorVariants.map((cv) => (
               <div key={cv.color} className="flex flex-col items-center gap-3">
                 <Logo size="sm" forceColor={cv.color} />
-                <span style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.65rem", color: muted }}>
+                <span style={{ fontFamily: font.mono, fontSize: "0.65rem", color: muted }}>
                   {cv.name}
                 </span>
               </div>
@@ -108,7 +110,7 @@ export function LogoShowcase() {
         <div>
           <div
             className="mb-4"
-            style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.7rem", color: muted, textTransform: "uppercase", letterSpacing: "0.1em" }}
+            style={{ fontFamily: font.mono, fontSize: "0.7rem", color: muted, textTransform: "uppercase", letterSpacing: "0.1em" }}
           >
             Symbole seul — favicon, avatar, icône app
           </div>
@@ -118,8 +120,8 @@ export function LogoShowcase() {
           >
             {[80, 56, 40, 28, 20].map((s) => (
               <div key={s} className="flex flex-col items-center gap-2">
-                <LogoMark size={s} color="#39FF14" />
-                <span style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.65rem", color: muted }}>
+                <LogoMark size={s} color={brand.green} />
+                <span style={{ fontFamily: font.mono, fontSize: "0.65rem", color: muted }}>
                   {s}px
                 </span>
               </div>

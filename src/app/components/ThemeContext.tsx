@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import { neutral } from "../theme/tokens";
 
 interface ThemeContextValue {
   isDark: boolean;
@@ -13,10 +14,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add("dark");
-      document.body.style.backgroundColor = "#0a0a0a";
+      document.body.style.backgroundColor = neutral.dark.bg;
     } else {
       document.documentElement.classList.remove("dark");
-      document.body.style.backgroundColor = "#ffffff";
+      document.body.style.backgroundColor = neutral.light.bg;
     }
   }, [isDark]);
 

@@ -1,4 +1,5 @@
 import { useTheme } from "./ThemeContext";
+import { brand, font, neutral } from "../theme/tokens";
 
 interface LogoProps {
   size?: "sm" | "md" | "lg" | "xl";
@@ -13,7 +14,7 @@ const sizes = {
   xl: { mark: 80, wordmarkSize: "4.5rem" },
 };
 
-export function LogoMark({ size = 40, color = "#39FF14" }: { size?: number; color?: string }) {
+export function LogoMark({ size = 40, color = brand.green }: { size?: number; color?: string }) {
   return (
     <svg
       width={size}
@@ -45,11 +46,11 @@ export function Logo({ size = "md", variant = "full", forceColor }: LogoProps) {
   const { isDark } = useTheme();
   const s = sizes[size];
 
-  const markColor = forceColor ?? "#39FF14";
-  const wordColor = forceColor ?? (isDark ? "#39FF14" : "#0a0a0a");
+  const markColor = forceColor ?? brand.green;
+  const wordColor = forceColor ?? (isDark ? brand.green : neutral.light.ink);
 
   const glowStyle = isDark
-    ? `drop-shadow(0 0 8px #39FF1480) drop-shadow(0 0 18px #39FF1430)`
+    ? `drop-shadow(0 0 8px ${brand.green}80) drop-shadow(0 0 18px ${brand.green}30)`
     : "none";
 
   if (variant === "mark") {
@@ -67,7 +68,7 @@ export function Logo({ size = "md", variant = "full", forceColor }: LogoProps) {
       </div>
       <span
         style={{
-          fontFamily: "'Righteous', sans-serif",
+          fontFamily: font.display,
           fontSize: s.wordmarkSize,
           color: wordColor,
           filter: isDark ? glowStyle : "none",

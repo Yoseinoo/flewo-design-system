@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useTheme } from "./ThemeContext";
+import { brand, font, neutral, neutrals, withAlpha } from "../theme/tokens";
 
 function NeonButton({
   children,
-  color = "#39FF14",
+  color = brand.green,
   variant = "filled",
   size = "md",
   disabled = false,
@@ -21,7 +22,7 @@ function NeonButton({
   const fsize = { sm: "0.78rem", md: "0.85rem", lg: "0.95rem" };
 
   const base: React.CSSProperties = {
-    fontFamily: "'Inter', sans-serif",
+    fontFamily: font.sans,
     fontWeight: 600,
     fontSize: fsize[size],
     padding: pads[size],
@@ -42,7 +43,7 @@ function NeonButton({
         style={{
           ...base,
           backgroundColor: color,
-          color: "#0a0a0a",
+          color: neutral.light.ink,
           boxShadow: hovered ? glow : `0 1px 4px ${color}20`,
           transform: hovered ? "translateY(-1px)" : "translateY(0)",
         }}
@@ -65,7 +66,7 @@ function NeonButton({
         style={{
           ...base,
           backgroundColor: bg,
-          color: isDark ? color : "#0a0a0a",
+          color: isDark ? color : neutral.light.ink,
           border: `1.5px solid ${color}`,
           boxShadow: shadow,
           transform: hovered ? "translateY(-1px)" : "translateY(0)",
@@ -84,7 +85,7 @@ function NeonButton({
       style={{
         ...base,
         backgroundColor: "transparent",
-        color: hovered ? (isDark ? color : "#0a0a0a") : (isDark ? "#888888" : "#999999"),
+        color: hovered ? (isDark ? color : neutral.light.ink) : neutrals(isDark).subtle,
         border: "none",
       }}
       onMouseEnter={() => !disabled && setHovered(true)}
@@ -96,15 +97,15 @@ function NeonButton({
   );
 }
 
-function NeonBadge({ children, color = "#39FF14" }: { children: React.ReactNode; color?: string }) {
+function NeonBadge({ children, color = brand.green }: { children: React.ReactNode; color?: string }) {
   const { isDark } = useTheme();
   return (
     <span
       style={{
-        fontFamily: "'DM Mono', monospace",
+        fontFamily: font.mono,
         fontSize: "0.7rem",
         fontWeight: 500,
-        color: isDark ? color : "#0a0a0a",
+        color: isDark ? color : neutral.light.ink,
         backgroundColor: `${color}20`,
         border: `1px solid ${color}50`,
         padding: "3px 10px",
@@ -127,10 +128,10 @@ function NeonInput({ placeholder, label }: { placeholder: string; label?: string
       {label && (
         <div
           style={{
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: font.sans,
             fontSize: "0.8rem",
             fontWeight: 500,
-            color: isDark ? "#888888" : "#666666",
+            color: neutrals(isDark).muted,
             marginBottom: 6,
           }}
         >
@@ -142,20 +143,20 @@ function NeonInput({ placeholder, label }: { placeholder: string; label?: string
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         style={{
-          fontFamily: "'Inter', sans-serif",
+          fontFamily: font.sans,
           fontSize: "0.9rem",
           width: "100%",
-          backgroundColor: isDark ? "#1c1c1c" : "#ffffff",
-          color: isDark ? "#f5f5f5" : "#0a0a0a",
-          border: `1px solid ${focused ? "#39FF14" : isDark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.12)"}`,
+          backgroundColor: isDark ? neutral.dark.surface2 : neutral.light.bg,
+          color: neutrals(isDark).ink,
+          border: `1px solid ${focused ? brand.green : neutrals(isDark).border}`,
           borderRadius: "3px",
           padding: "10px 14px",
           outline: "none",
           transition: "border-color 0.15s ease, box-shadow 0.15s ease",
           boxShadow: focused
             ? isDark
-              ? "0 0 0 2px rgba(57,255,20,0.12)"
-              : "0 0 0 3px rgba(57,255,20,0.15)"
+              ? `0 0 0 2px ${withAlpha(brand.green, 0.12)}`
+              : `0 0 0 3px ${withAlpha(brand.green, 0.15)}`
             : "none",
         }}
       />
@@ -167,7 +168,7 @@ function NeonCard({
   title,
   label,
   description,
-  accentColor = "#39FF14",
+  accentColor = brand.green,
   tag,
 }: {
   title: string;
@@ -179,11 +180,11 @@ function NeonCard({
   const { isDark } = useTheme();
   const [hovered, setHovered] = useState(false);
 
-  const cardBg = isDark ? "#141414" : "#ffffff";
-  const borderNormal = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)";
+  const cardBg = isDark ? neutral.dark.surface : neutral.light.bg;
+  const borderNormal = neutrals(isDark).border;
   const borderHover = `${accentColor}40`;
-  const fg = isDark ? "#f5f5f5" : "#0a0a0a";
-  const muted = isDark ? "#888888" : "#777777";
+  const fg = neutrals(isDark).ink;
+  const muted = neutrals(isDark).muted;
 
   return (
     <div
@@ -220,7 +221,7 @@ function NeonCard({
       )}
       <div
         style={{
-          fontFamily: "'DM Mono', monospace",
+          fontFamily: font.mono,
           fontSize: "0.7rem",
           color: accentColor,
           marginBottom: 8,
@@ -230,10 +231,10 @@ function NeonCard({
       >
         {label}
       </div>
-      <div style={{ fontFamily: "'Righteous', sans-serif", fontSize: "1.2rem", color: fg, marginBottom: 10 }}>
+      <div style={{ fontFamily: font.display, fontSize: "1.2rem", color: fg, marginBottom: 10 }}>
         {title}
       </div>
-      <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.85rem", color: muted, lineHeight: 1.6 }}>
+      <div style={{ fontFamily: font.sans, fontSize: "0.85rem", color: muted, lineHeight: 1.6 }}>
         {description}
       </div>
     </div>
@@ -246,9 +247,9 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
     <h3
       className="mb-6"
       style={{
-        fontFamily: "'DM Mono', monospace",
+        fontFamily: font.mono,
         fontSize: "0.72rem",
-        color: isDark ? "#555555" : "#aaaaaa",
+        color: neutrals(isDark).subtle,
         textTransform: "uppercase",
         letterSpacing: "0.12em",
       }}
@@ -260,9 +261,10 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 export function ComponentsSection() {
   const { isDark } = useTheme();
-  const fg = isDark ? "#f5f5f5" : "#0a0a0a";
-  const muted = isDark ? "#555555" : "#999999";
-  const divider = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)";
+  const t = neutrals(isDark);
+  const fg = t.ink;
+  const muted = t.subtle;
+  const divider = t.divider;
 
   return (
     <section className="py-20 px-6 md:px-16" style={{ borderTop: `1px solid ${divider}` }}>
@@ -270,14 +272,14 @@ export function ComponentsSection() {
         <div className="mb-16">
           <span
             className="text-xs tracking-widest uppercase mb-3 block"
-            style={{ fontFamily: "'DM Mono', monospace", color: "#39FF14" }}
+            style={{ fontFamily: font.mono, color: brand.green }}
           >
             04 — Composants
           </span>
-          <h2 className="mb-4" style={{ fontFamily: "'Righteous', sans-serif", color: fg }}>
+          <h2 className="mb-4" style={{ fontFamily: font.display, color: fg }}>
             Bibliothèque UI
           </h2>
-          <p style={{ color: muted, fontFamily: "'Inter', sans-serif", maxWidth: 520 }}>
+          <p style={{ color: muted, fontFamily: font.sans, maxWidth: 520 }}>
             Chaque composant s'adapte au mode clair et sombre tout en conservant
             l'énergie de la palette Flewo.
           </p>
@@ -288,22 +290,22 @@ export function ComponentsSection() {
           <SectionLabel>Boutons</SectionLabel>
           <div className="space-y-5">
             <div className="flex flex-wrap gap-4 items-center">
-              <NeonButton color="#39FF14" variant="filled">Primaire</NeonButton>
-              <NeonButton color="#FF006E" variant="filled">Accent</NeonButton>
-              <NeonButton color="#F9F002" variant="filled">Highlight</NeonButton>
-              <NeonButton color="#00F5FF" variant="filled">Info</NeonButton>
+              <NeonButton color={brand.green} variant="filled">Primaire</NeonButton>
+              <NeonButton color={brand.magenta} variant="filled">Accent</NeonButton>
+              <NeonButton color={brand.yellow} variant="filled">Highlight</NeonButton>
+              <NeonButton color={brand.cyan} variant="filled">Info</NeonButton>
             </div>
             <div className="flex flex-wrap gap-4 items-center">
-              <NeonButton color="#39FF14" variant="outline">Outline Vert</NeonButton>
-              <NeonButton color="#FF006E" variant="outline">Outline Rose</NeonButton>
-              <NeonButton color="#00F5FF" variant="outline">Outline Cyan</NeonButton>
+              <NeonButton color={brand.green} variant="outline">Outline Vert</NeonButton>
+              <NeonButton color={brand.magenta} variant="outline">Outline Rose</NeonButton>
+              <NeonButton color={brand.cyan} variant="outline">Outline Cyan</NeonButton>
             </div>
             <div className="flex flex-wrap gap-4 items-center">
-              <NeonButton color="#39FF14" variant="filled" size="sm">Petit</NeonButton>
-              <NeonButton color="#39FF14" variant="filled" size="md">Moyen</NeonButton>
-              <NeonButton color="#39FF14" variant="filled" size="lg">Grand</NeonButton>
-              <NeonButton color="#39FF14" variant="ghost">Ghost</NeonButton>
-              <NeonButton color="#39FF14" variant="filled" disabled>Désactivé</NeonButton>
+              <NeonButton color={brand.green} variant="filled" size="sm">Petit</NeonButton>
+              <NeonButton color={brand.green} variant="filled" size="md">Moyen</NeonButton>
+              <NeonButton color={brand.green} variant="filled" size="lg">Grand</NeonButton>
+              <NeonButton color={brand.green} variant="ghost">Ghost</NeonButton>
+              <NeonButton color={brand.green} variant="filled" disabled>Désactivé</NeonButton>
             </div>
           </div>
         </div>
@@ -312,11 +314,11 @@ export function ComponentsSection() {
         <div className="mb-16">
           <SectionLabel>Badges & Tags</SectionLabel>
           <div className="flex flex-wrap gap-3">
-            <NeonBadge color="#39FF14">Disponible</NeonBadge>
-            <NeonBadge color="#FF006E">Urgent</NeonBadge>
-            <NeonBadge color="#F9F002">En cours</NeonBadge>
-            <NeonBadge color="#00F5FF">En révision</NeonBadge>
-            <NeonBadge color="#a855f7">Archivé</NeonBadge>
+            <NeonBadge color={brand.green}>Disponible</NeonBadge>
+            <NeonBadge color={brand.magenta}>Urgent</NeonBadge>
+            <NeonBadge color={brand.yellow}>En cours</NeonBadge>
+            <NeonBadge color={brand.cyan}>En révision</NeonBadge>
+            <NeonBadge color={brand.purple}>Archivé</NeonBadge>
             <NeonBadge color="#888888">Draft</NeonBadge>
           </div>
         </div>
@@ -341,21 +343,21 @@ export function ComponentsSection() {
               title="Développement Web"
               tag="WordPress"
               description="Sites vitrine, e-commerce, plugins sur mesure et intégrations API pour tous les business."
-              accentColor="#39FF14"
+              accentColor={brand.green}
             />
             <NeonCard
               label="Service 02"
               title="Conseil Technique"
               tag="Audit"
               description="Audit de code, architecture, migration et accompagnement stratégique pour vos projets."
-              accentColor="#FF006E"
+              accentColor={brand.magenta}
             />
             <NeonCard
               label="Service 03"
               title="Design UI/UX"
               tag="Figma"
               description="Maquettes Figma, design systems et expériences utilisateur mémorables et accessibles."
-              accentColor="#00F5FF"
+              accentColor={brand.cyan}
             />
           </div>
         </div>

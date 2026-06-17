@@ -1,4 +1,5 @@
 import { useTheme } from "./ThemeContext";
+import { brand, font, neutral, neutrals } from "../theme/tokens";
 
 const typeScale = [
   { label: "Display XL", size: "4.5rem", weight: 400, font: "Righteous", sample: "Flewo brille." },
@@ -13,9 +14,10 @@ const typeScale = [
 
 export function TypographySection() {
   const { isDark } = useTheme();
-  const fg = isDark ? "#f5f5f5" : "#0a0a0a";
-  const muted = isDark ? "#555555" : "#999999";
-  const divider = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)";
+  const t = neutrals(isDark);
+  const fg = t.ink;
+  const muted = t.subtle;
+  const divider = t.divider;
 
   return (
     <section className="py-20 px-6 md:px-16" style={{ borderTop: `1px solid ${divider}` }}>
@@ -23,20 +25,20 @@ export function TypographySection() {
         <div className="mb-12">
           <span
             className="text-xs tracking-widest uppercase mb-3 block"
-            style={{ fontFamily: "'DM Mono', monospace", color: "#39FF14" }}
+            style={{ fontFamily: font.mono, color: brand.green }}
           >
             03 — Typographie
           </span>
-          <h2 className="mb-4" style={{ fontFamily: "'Righteous', sans-serif", color: fg }}>
+          <h2 className="mb-4" style={{ fontFamily: font.display, color: fg }}>
             Échelle typographique
           </h2>
-          <p style={{ color: muted, fontFamily: "'Inter', sans-serif", maxWidth: 520 }}>
+          <p style={{ color: muted, fontFamily: font.sans, maxWidth: 520 }}>
             Trois familles complémentaires :{" "}
-            <span style={{ color: "#39FF14", backgroundColor: isDark ? "transparent" : "#39FF1420", padding: isDark ? "0" : "1px 4px", borderRadius: 2 }}>Righteous</span>{" "}
+            <span style={{ color: brand.green, backgroundColor: isDark ? "transparent" : `${brand.green}20`, padding: isDark ? "0" : "1px 4px", borderRadius: 2 }}>Righteous</span>{" "}
             pour l'impact,{" "}
-            <span style={{ color: isDark ? "#00F5FF" : "#0a0a0a", fontWeight: 500 }}>Inter</span>{" "}
+            <span style={{ color: isDark ? brand.cyan : neutral.light.ink, fontWeight: 500 }}>Inter</span>{" "}
             pour la lisibilité,{" "}
-            <span style={{ color: isDark ? "#F9F002" : "#0a0a0a", fontFamily: "'DM Mono', monospace" }}>DM Mono</span>{" "}
+            <span style={{ color: isDark ? brand.yellow : neutral.light.ink, fontFamily: font.mono }}>DM Mono</span>{" "}
             pour les labels techniques.
           </p>
         </div>
@@ -49,10 +51,10 @@ export function TypographySection() {
               style={{ borderBottom: `1px solid ${divider}` }}
             >
               <div className="md:w-40 shrink-0">
-                <div style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.7rem", color: muted }}>
+                <div style={{ fontFamily: font.mono, fontSize: "0.7rem", color: muted }}>
                   {item.label}
                 </div>
-                <div style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.65rem", color: isDark ? "#333" : "#cccccc", marginTop: 2 }}>
+                <div style={{ fontFamily: font.mono, fontSize: "0.65rem", color: t.faint, marginTop: 2 }}>
                   {item.font} · {item.size}
                 </div>
               </div>

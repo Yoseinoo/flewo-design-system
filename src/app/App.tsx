@@ -6,6 +6,7 @@ import { LogoShowcase } from "./components/LogoShowcase";
 import { ColorSection } from "./components/ColorSection";
 import { TypographySection } from "./components/TypographySection";
 import { ComponentsSection } from "./components/ComponentsSection";
+import { brand, font, neutral, neutrals, withAlpha } from "./theme/tokens";
 
 const navLinks = [
   { label: "Logo", href: "#logo" },
@@ -31,16 +32,16 @@ function ThemeToggle() {
         padding: "6px 14px",
         borderRadius: "3px",
         backgroundColor: hovered
-          ? isDark ? "rgba(57,255,20,0.1)" : "rgba(0,0,0,0.06)"
+          ? isDark ? withAlpha(brand.green, 0.1) : "rgba(0,0,0,0.06)"
           : "transparent",
         border: `1px solid ${isDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"}`,
         cursor: "pointer",
         transition: "all 0.15s ease",
-        color: isDark ? "#888888" : "#666666",
+        color: neutrals(isDark).muted,
       }}
     >
       {isDark ? <Sun size={14} /> : <Moon size={14} />}
-      <span style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.7rem", letterSpacing: "0.06em" }}>
+      <span style={{ fontFamily: font.mono, fontSize: "0.7rem", letterSpacing: "0.06em" }}>
         {isDark ? "Clair" : "Sombre"}
       </span>
     </button>
@@ -57,14 +58,10 @@ function Nav({ activeSection }: { activeSection: string }) {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
-  const bg = isDark
-    ? scrolled ? "rgba(10,10,10,0.96)" : "rgba(10,10,10,0.7)"
-    : scrolled ? "rgba(255,255,255,0.96)" : "rgba(255,255,255,0.7)";
-  const borderColor = isDark
-    ? scrolled ? "rgba(255,255,255,0.08)" : "transparent"
-    : scrolled ? "rgba(0,0,0,0.08)" : "transparent";
-  const linkColor = isDark ? "#666666" : "#888888";
-  const activeLinkBg = isDark ? "rgba(57,255,20,0.1)" : "rgba(57,255,20,0.15)";
+  const bg = withAlpha(neutrals(isDark).bg, scrolled ? 0.96 : 0.7);
+  const borderColor = scrolled ? neutrals(isDark).border : "transparent";
+  const linkColor = neutrals(isDark).muted;
+  const activeLinkBg = withAlpha(brand.green, isDark ? 0.1 : 0.15);
 
   return (
     <nav
@@ -85,11 +82,11 @@ function Nav({ activeSection }: { activeSection: string }) {
               key={link.href}
               href={link.href}
               style={{
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: font.mono,
                 fontSize: "0.72rem",
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
-                color: isActive ? "#39FF14" : linkColor,
+                color: isActive ? brand.green : linkColor,
                 textDecoration: "none",
                 padding: "5px 12px",
                 borderRadius: "3px",
@@ -113,25 +110,25 @@ function Nav({ activeSection }: { activeSection: string }) {
 function Hero() {
   const { isDark } = useTheme();
 
-  const bg = isDark ? "#0a0a0a" : "#ffffff";
-  const fg = isDark ? "#f5f5f5" : "#0a0a0a";
-  const muted = isDark ? "#555555" : "#aaaaaa";
-  const gridColor = isDark ? "rgba(57,255,20,0.03)" : "rgba(0,0,0,0.04)";
-  const divider = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)";
+  const bg = neutrals(isDark).bg;
+  const fg = neutrals(isDark).ink;
+  const muted = neutrals(isDark).subtle;
+  const gridColor = isDark ? withAlpha(brand.green, 0.03) : "rgba(0,0,0,0.04)";
+  const divider = neutrals(isDark).divider;
 
   /* Radial glow behind the wordmark */
   const glowColor = isDark
-    ? "radial-gradient(circle, rgba(57,255,20,0.08) 0%, transparent 70%)"
-    : "radial-gradient(circle, rgba(57,255,20,0.06) 0%, transparent 65%)";
+    ? `radial-gradient(circle, ${withAlpha(brand.green, 0.08)} 0%, transparent 70%)`
+    : `radial-gradient(circle, ${withAlpha(brand.green, 0.06)} 0%, transparent 65%)`;
 
   const wordmarkStyle: React.CSSProperties = isDark
     ? {
-        color: "#39FF14",
-        filter: "drop-shadow(0 0 40px rgba(57,255,20,0.5)) drop-shadow(0 0 80px rgba(57,255,20,0.2))",
+        color: brand.green,
+        filter: `drop-shadow(0 0 40px ${withAlpha(brand.green, 0.5)}) drop-shadow(0 0 80px ${withAlpha(brand.green, 0.2)})`,
       }
     : {
-        color: "#0a0a0a",
-        borderBottom: "6px solid #39FF14",
+        color: neutral.light.ink,
+        borderBottom: `6px solid ${brand.green}`,
         paddingBottom: "4px",
       };
 
@@ -168,11 +165,11 @@ function Hero() {
           style={{
             padding: "5px 16px",
             borderRadius: "2px",
-            backgroundColor: isDark ? "rgba(57,255,20,0.08)" : "rgba(57,255,20,0.12)",
-            border: "1px solid rgba(57,255,20,0.3)",
-            fontFamily: "'DM Mono', monospace",
+            backgroundColor: withAlpha(brand.green, isDark ? 0.08 : 0.12),
+            border: `1px solid ${withAlpha(brand.green, 0.3)}`,
+            fontFamily: font.mono,
             fontSize: "0.68rem",
-            color: isDark ? "#39FF14" : "#1a8c00",
+            color: isDark ? brand.green : "#1a8c00",
             letterSpacing: "0.12em",
             textTransform: "uppercase",
           }}
@@ -183,7 +180,7 @@ function Hero() {
         {/* Giant wordmark */}
         <div
           style={{
-            fontFamily: "'Righteous', sans-serif",
+            fontFamily: font.display,
             fontSize: "clamp(4rem, 18vw, 11rem)",
             lineHeight: 1,
             letterSpacing: "-0.02em",
@@ -196,7 +193,7 @@ function Hero() {
         {/* Tagline */}
         <p
           style={{
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: font.sans,
             fontSize: "1.05rem",
             color: muted,
             maxWidth: 440,
@@ -214,17 +211,17 @@ function Hero() {
           <a
             href="#composants"
             style={{
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: font.sans,
               fontWeight: 600,
               fontSize: "0.85rem",
-              backgroundColor: "#39FF14",
-              color: "#0a0a0a",
+              backgroundColor: brand.green,
+              color: neutral.light.ink,
               padding: "12px 28px",
               borderRadius: "3px",
               textDecoration: "none",
               letterSpacing: "0.04em",
               textTransform: "uppercase",
-              boxShadow: isDark ? "0 0 16px rgba(57,255,20,0.4)" : "0 2px 12px rgba(57,255,20,0.35)",
+              boxShadow: isDark ? `0 0 16px ${withAlpha(brand.green, 0.4)}` : `0 2px 12px ${withAlpha(brand.green, 0.35)}`,
               transition: "box-shadow 0.15s ease",
             }}
           >
@@ -233,11 +230,11 @@ function Hero() {
           <a
             href="#logo"
             style={{
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: font.sans,
               fontWeight: 600,
               fontSize: "0.85rem",
               backgroundColor: "transparent",
-              color: isDark ? "#f5f5f5" : "#0a0a0a",
+              color: neutrals(isDark).ink,
               padding: "12px 28px",
               borderRadius: "3px",
               textDecoration: "none",
@@ -264,10 +261,10 @@ function Hero() {
             <div key={stat.label} className="text-center">
               <div
                 style={{
-                  fontFamily: "'Righteous', sans-serif",
+                  fontFamily: font.display,
                   fontSize: "2rem",
-                  color: "#39FF14",
-                  filter: isDark ? "drop-shadow(0 0 6px rgba(57,255,20,0.5))" : "none",
+                  color: brand.green,
+                  filter: isDark ? `drop-shadow(0 0 6px ${withAlpha(brand.green, 0.5)})` : "none",
                   lineHeight: 1,
                 }}
               >
@@ -275,7 +272,7 @@ function Hero() {
               </div>
               <div
                 style={{
-                  fontFamily: "'DM Mono', monospace",
+                  fontFamily: font.mono,
                   fontSize: "0.62rem",
                   color: muted,
                   textTransform: "uppercase",
@@ -294,9 +291,9 @@ function Hero() {
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style={{ opacity: 0.35 }}>
         <div
           style={{
-            fontFamily: "'DM Mono', monospace",
+            fontFamily: font.mono,
             fontSize: "0.58rem",
-            color: isDark ? "#555555" : "#aaaaaa",
+            color: neutrals(isDark).subtle,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
           }}
@@ -307,7 +304,7 @@ function Hero() {
           style={{
             width: 1,
             height: 30,
-            background: `linear-gradient(to bottom, #39FF14, transparent)`,
+            background: `linear-gradient(to bottom, ${brand.green}, transparent)`,
           }}
         />
       </div>
@@ -317,9 +314,9 @@ function Hero() {
 
 function Footer() {
   const { isDark } = useTheme();
-  const divider = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)";
-  const muted = isDark ? "#333333" : "#cccccc";
-  const linkColor = isDark ? "#444444" : "#aaaaaa";
+  const divider = neutrals(isDark).divider;
+  const muted = neutrals(isDark).faint;
+  const linkColor = neutrals(isDark).subtle;
 
   return (
     <footer
@@ -329,7 +326,7 @@ function Footer() {
       <Logo size="sm" />
       <div
         style={{
-          fontFamily: "'DM Mono', monospace",
+          fontFamily: font.mono,
           fontSize: "0.68rem",
           color: muted,
           letterSpacing: "0.06em",
@@ -343,7 +340,7 @@ function Footer() {
             key={link}
             href="#"
             style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: font.mono,
               fontSize: "0.68rem",
               color: linkColor,
               textDecoration: "none",
@@ -351,7 +348,7 @@ function Footer() {
               textTransform: "uppercase",
               transition: "color 0.15s ease",
             }}
-            onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#39FF14")}
+            onMouseEnter={(e) => ((e.target as HTMLElement).style.color = brand.green)}
             onMouseLeave={(e) => ((e.target as HTMLElement).style.color = linkColor)}
           >
             {link}
@@ -367,7 +364,7 @@ function DesignSystemPage() {
   const { isDark } = useTheme();
 
   useEffect(() => {
-    document.body.style.fontFamily = "'Inter', sans-serif";
+    document.body.style.fontFamily = font.sans;
   }, []);
 
   useEffect(() => {
@@ -386,7 +383,7 @@ function DesignSystemPage() {
   }, []);
 
   return (
-    <div style={{ backgroundColor: isDark ? "#0a0a0a" : "#ffffff", minHeight: "100vh", transition: "background-color 0.2s ease" }}>
+    <div style={{ backgroundColor: neutrals(isDark).bg, minHeight: "100vh", transition: "background-color 0.2s ease" }}>
       <Nav activeSection={activeSection} />
       <Hero />
       <div id="logo"><LogoShowcase /></div>

@@ -1,55 +1,57 @@
 import { useTheme } from "./ThemeContext";
+import { brand, font, neutral } from "../theme/tokens";
 
 const palette = [
   {
     name: "Neon Green",
     token: "--flewo-green",
-    hex: "#39FF14",
+    hex: brand.green,
     usage: "Couleur principale · CTA · Liens actifs",
-    textColor: "#0a0a0a",
+    textColor: neutral.light.ink,
   },
   {
     name: "Magenta Hot",
     token: "--flewo-magenta",
-    hex: "#FF006E",
+    hex: brand.magenta,
     usage: "Accent · Badges · Alertes · Hover",
-    textColor: "#f5f5f5",
+    textColor: neutral.dark.ink,
   },
   {
     name: "Jaune Fluo",
     token: "--flewo-yellow",
-    hex: "#F9F002",
+    hex: brand.yellow,
     usage: "Highlights · Tags · Sélection",
-    textColor: "#0a0a0a",
+    textColor: neutral.light.ink,
   },
   {
     name: "Cyan Électrique",
     token: "--flewo-cyan",
-    hex: "#00F5FF",
+    hex: brand.cyan,
     usage: "Info · Liens · Secondaire",
-    textColor: "#0a0a0a",
+    textColor: neutral.light.ink,
   },
 ];
 
 const neutralsDark = [
-  { name: "Noir Flewo", hex: "#0a0a0a", usage: "Background dark" },
-  { name: "Surface", hex: "#141414", usage: "Cards dark" },
-  { name: "Surface 2", hex: "#1c1c1c", usage: "Inputs dark" },
+  { name: "Noir Flewo", hex: neutral.dark.bg, usage: "Background dark" },
+  { name: "Surface", hex: neutral.dark.surface, usage: "Cards dark" },
+  { name: "Surface 2", hex: neutral.dark.surface2, usage: "Inputs dark" },
 ];
 
 const neutralsLight = [
-  { name: "Blanc Flewo", hex: "#ffffff", usage: "Background light" },
-  { name: "Surface", hex: "#f7f7f7", usage: "Cards light" },
-  { name: "Surface 2", hex: "#efefef", usage: "Inputs light" },
+  { name: "Blanc Flewo", hex: neutral.light.bg, usage: "Background light" },
+  { name: "Surface", hex: neutral.light.surface, usage: "Cards light" },
+  { name: "Surface 2", hex: neutral.light.surface2, usage: "Inputs light" },
 ];
 
 export function ColorSection() {
   const { isDark } = useTheme();
-  const fg = isDark ? "#f5f5f5" : "#0a0a0a";
-  const muted = isDark ? "#555555" : "#999999";
-  const cardBg = isDark ? "#141414" : "#f7f7f7";
-  const border = isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.07)";
-  const sectionBorder = isDark ? "1px solid rgba(255,255,255,0.06)" : "1px solid rgba(0,0,0,0.06)";
+  const surfaces = isDark ? neutral.dark : neutral.light;
+  const fg = surfaces.ink;
+  const muted = surfaces.subtle;
+  const cardBg = surfaces.surface;
+  const border = surfaces.border;
+  const sectionBorder = `1px solid ${surfaces.divider}`;
 
   const neutrals = isDark ? neutralsDark : neutralsLight;
 
@@ -59,14 +61,14 @@ export function ColorSection() {
         <div className="mb-12">
           <span
             className="text-xs tracking-widest uppercase mb-3 block"
-            style={{ fontFamily: "'DM Mono', monospace", color: "#39FF14" }}
+            style={{ fontFamily: font.mono, color: brand.green }}
           >
             02 — Couleurs
           </span>
-          <h2 className="mb-4" style={{ fontFamily: "'Righteous', sans-serif", color: fg }}>
+          <h2 className="mb-4" style={{ fontFamily: font.display, color: fg }}>
             Palette Neon
           </h2>
-          <p style={{ color: muted, fontFamily: "'Inter', sans-serif", maxWidth: 520 }}>
+          <p style={{ color: muted, fontFamily: font.sans, maxWidth: 520 }}>
             Inspirée des néons urbains et des marqueurs fluo. En{" "}
             <span style={{ color: fg }}>mode clair</span>, les couleurs vives servent de
             surligneurs sur fond blanc. En{" "}
@@ -84,19 +86,19 @@ export function ColorSection() {
               >
                 <span
                   className="text-xs font-medium relative z-10"
-                  style={{ fontFamily: "'DM Mono', monospace", color: color.textColor, opacity: 0.8 }}
+                  style={{ fontFamily: font.mono, color: color.textColor, opacity: 0.8 }}
                 >
                   {color.hex}
                 </span>
               </div>
               <div className="p-3" style={{ backgroundColor: cardBg, borderTop: `1px solid ${border}` }}>
-                <div className="text-sm mb-1" style={{ fontFamily: "'Inter', sans-serif", color: fg, fontWeight: 500 }}>
+                <div className="text-sm mb-1" style={{ fontFamily: font.sans, color: fg, fontWeight: 500 }}>
                   {color.name}
                 </div>
-                <div className="text-xs mb-2" style={{ fontFamily: "'DM Mono', monospace", color: muted }}>
+                <div className="text-xs mb-2" style={{ fontFamily: font.mono, color: muted }}>
                   {color.token}
                 </div>
-                <div className="text-xs" style={{ fontFamily: "'Inter', sans-serif", color: muted }}>
+                <div className="text-xs" style={{ fontFamily: font.sans, color: muted }}>
                   {color.usage}
                 </div>
               </div>
@@ -108,7 +110,7 @@ export function ColorSection() {
         <div>
           <div
             className="mb-3"
-            style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.7rem", color: muted, textTransform: "uppercase", letterSpacing: "0.1em" }}
+            style={{ fontFamily: font.mono, fontSize: "0.7rem", color: muted, textTransform: "uppercase", letterSpacing: "0.1em" }}
           >
             Neutres — {isDark ? "Mode sombre" : "Mode clair"}
           </div>
@@ -120,10 +122,10 @@ export function ColorSection() {
                   style={{ backgroundColor: n.hex, borderBottom: `1px solid ${border}` }}
                 />
                 <div className="px-3 py-2" style={{ backgroundColor: cardBg }}>
-                  <div className="text-xs" style={{ fontFamily: "'DM Mono', monospace", color: fg }}>
+                  <div className="text-xs" style={{ fontFamily: font.mono, color: fg }}>
                     {n.hex}
                   </div>
-                  <div className="text-xs mt-0.5" style={{ fontFamily: "'Inter', sans-serif", color: muted }}>
+                  <div className="text-xs mt-0.5" style={{ fontFamily: font.sans, color: muted }}>
                     {n.name} · {n.usage}
                   </div>
                 </div>
