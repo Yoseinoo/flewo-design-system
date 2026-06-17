@@ -1,5 +1,5 @@
 import { useTheme } from "./ThemeContext";
-import { brand, font, neutral } from "../theme/tokens";
+import { accent, font, neutral } from "../theme/tokens";
 
 interface LogoProps {
   size?: "sm" | "md" | "lg" | "xl";
@@ -14,7 +14,7 @@ const sizes = {
   xl: { mark: 80, wordmarkSize: "4.5rem" },
 };
 
-export function LogoMark({ size = 40, color = brand.green }: { size?: number; color?: string }) {
+export function LogoMark({ size = 40, color = accent.primary }: { size?: number; color?: string }) {
   return (
     <svg
       width={size}
@@ -46,11 +46,11 @@ export function Logo({ size = "md", variant = "full", forceColor }: LogoProps) {
   const { isDark } = useTheme();
   const s = sizes[size];
 
-  const markColor = forceColor ?? brand.green;
-  const wordColor = forceColor ?? (isDark ? brand.green : neutral.light.ink);
+  const markColor = forceColor ?? accent.primary;
+  const wordColor = forceColor ?? (isDark ? accent.primary : neutral.light.ink);
 
   const glowStyle = isDark
-    ? `drop-shadow(0 0 8px ${brand.green}80) drop-shadow(0 0 18px ${brand.green}30)`
+    ? `drop-shadow(0 0 8px ${accent.primary}80) drop-shadow(0 0 18px ${accent.primary}30)`
     : "none";
 
   if (variant === "mark") {

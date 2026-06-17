@@ -1,6 +1,6 @@
 import { useTheme } from "./ThemeContext";
 import { Logo, LogoMark } from "./Logo";
-import { brand, font, neutral, neutrals } from "../theme/tokens";
+import { accent, brand, font, neutral, neutrals } from "../theme/tokens";
 
 const colorVariants = [
   { color: brand.green, name: "Vert Neon" },
@@ -21,7 +21,7 @@ export function LogoShowcase() {
 
   const variants = [
     { bg: heroBg, label: isDark ? "Sur fond noir" : "Sur fond blanc", border },
-    { bg: brand.green, label: "Sur fond vert", border: "none", wordmark: neutral.light.ink },
+    { bg: accent.primary, label: "Sur la principale", border: "none", wordmark: accent.primaryOn },
     { bg: isDark ? neutral.dark.ink : neutral.light.ink, label: isDark ? "Sur fond blanc" : "Sur fond noir", border: "none" },
     { bg: isDark ? neutral.dark.surface2 : neutral.light.surface2, label: "Sur fond surface", border },
   ];
@@ -32,7 +32,7 @@ export function LogoShowcase() {
         <div className="mb-12">
           <span
             className="text-xs tracking-widest uppercase mb-3 block"
-            style={{ fontFamily: font.mono, color: brand.green }}
+            style={{ fontFamily: font.mono, color: accent.primary }}
           >
             01 — Logo
           </span>
@@ -66,10 +66,10 @@ export function LogoShowcase() {
                 <Logo
                   size="md"
                   forceColor={
-                    v.bg === brand.green
-                      ? neutral.light.ink
+                    v.bg === accent.primary
+                      ? accent.primaryOn
                       : v.bg === (isDark ? neutral.dark.ink : neutral.light.ink)
-                      ? isDark ? neutral.light.ink : brand.green
+                      ? isDark ? neutral.light.ink : accent.primary
                       : undefined
                   }
                 />
@@ -120,7 +120,7 @@ export function LogoShowcase() {
           >
             {[80, 56, 40, 28, 20].map((s) => (
               <div key={s} className="flex flex-col items-center gap-2">
-                <LogoMark size={s} color={brand.green} />
+                <LogoMark size={s} color={accent.primary} />
                 <span style={{ fontFamily: font.mono, fontSize: "0.65rem", color: muted }}>
                   {s}px
                 </span>

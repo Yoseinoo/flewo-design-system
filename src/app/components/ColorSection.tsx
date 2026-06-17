@@ -1,12 +1,19 @@
 import { useTheme } from "./ThemeContext";
-import { brand, font, neutral } from "../theme/tokens";
+import { accent, brand, font, neutral } from "../theme/tokens";
 
 const palette = [
+  {
+    name: "Violet Électrique",
+    token: "--flewo-violet",
+    hex: brand.violet,
+    usage: "Couleur principale · CTA · Liens · Logo",
+    textColor: "#ffffff",
+  },
   {
     name: "Neon Green",
     token: "--flewo-green",
     hex: brand.green,
-    usage: "Couleur principale · CTA · Liens actifs",
+    usage: "Accent secondaire · Succès · Glows",
     textColor: neutral.light.ink,
   },
   {
@@ -61,7 +68,7 @@ export function ColorSection() {
         <div className="mb-12">
           <span
             className="text-xs tracking-widest uppercase mb-3 block"
-            style={{ fontFamily: font.mono, color: brand.green }}
+            style={{ fontFamily: font.mono, color: accent.primary }}
           >
             02 — Couleurs
           </span>
@@ -77,7 +84,7 @@ export function ColorSection() {
         </div>
 
         {/* Neon colors */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
           {palette.map((color) => (
             <div key={color.hex} className="rounded overflow-hidden group" style={{ border: `1px solid ${border}` }}>
               <div

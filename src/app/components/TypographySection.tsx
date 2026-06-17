@@ -1,5 +1,5 @@
 import { useTheme } from "./ThemeContext";
-import { brand, font, neutral, neutrals } from "../theme/tokens";
+import { accent, brand, font, neutral, neutrals } from "../theme/tokens";
 
 const typeScale = [
   { label: "Display XL", size: "4.5rem", weight: 400, font: "Righteous", sample: "Flewo brille." },
@@ -25,7 +25,7 @@ export function TypographySection() {
         <div className="mb-12">
           <span
             className="text-xs tracking-widest uppercase mb-3 block"
-            style={{ fontFamily: font.mono, color: brand.green }}
+            style={{ fontFamily: font.mono, color: accent.primary }}
           >
             03 — Typographie
           </span>
@@ -34,7 +34,7 @@ export function TypographySection() {
           </h2>
           <p style={{ color: muted, fontFamily: font.sans, maxWidth: 520 }}>
             Trois familles complémentaires :{" "}
-            <span style={{ color: brand.green, backgroundColor: isDark ? "transparent" : `${brand.green}20`, padding: isDark ? "0" : "1px 4px", borderRadius: 2 }}>Righteous</span>{" "}
+            <span style={{ color: isDark ? accent.primary : accent.primaryDeep, backgroundColor: isDark ? "transparent" : `${accent.primary}20`, padding: isDark ? "0" : "1px 4px", borderRadius: 2 }}>Righteous</span>{" "}
             pour l'impact,{" "}
             <span style={{ color: isDark ? brand.cyan : neutral.light.ink, fontWeight: 500 }}>Inter</span>{" "}
             pour la lisibilité,{" "}

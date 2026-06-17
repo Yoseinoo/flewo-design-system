@@ -6,7 +6,7 @@ import { LogoShowcase } from "./components/LogoShowcase";
 import { ColorSection } from "./components/ColorSection";
 import { TypographySection } from "./components/TypographySection";
 import { ComponentsSection } from "./components/ComponentsSection";
-import { brand, font, neutral, neutrals, withAlpha } from "./theme/tokens";
+import { accent, font, neutral, neutrals, withAlpha } from "./theme/tokens";
 
 const navLinks = [
   { label: "Logo", href: "#logo" },
@@ -32,7 +32,7 @@ function ThemeToggle() {
         padding: "6px 14px",
         borderRadius: "3px",
         backgroundColor: hovered
-          ? isDark ? withAlpha(brand.green, 0.1) : "rgba(0,0,0,0.06)"
+          ? isDark ? withAlpha(accent.primary, 0.1) : "rgba(0,0,0,0.06)"
           : "transparent",
         border: `1px solid ${isDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.1)"}`,
         cursor: "pointer",
@@ -61,7 +61,7 @@ function Nav({ activeSection }: { activeSection: string }) {
   const bg = withAlpha(neutrals(isDark).bg, scrolled ? 0.96 : 0.7);
   const borderColor = scrolled ? neutrals(isDark).border : "transparent";
   const linkColor = neutrals(isDark).muted;
-  const activeLinkBg = withAlpha(brand.green, isDark ? 0.1 : 0.15);
+  const activeLinkBg = withAlpha(accent.primary, isDark ? 0.1 : 0.15);
 
   return (
     <nav
@@ -86,7 +86,7 @@ function Nav({ activeSection }: { activeSection: string }) {
                 fontSize: "0.72rem",
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
-                color: isActive ? brand.green : linkColor,
+                color: isActive ? accent.primary : linkColor,
                 textDecoration: "none",
                 padding: "5px 12px",
                 borderRadius: "3px",
@@ -113,22 +113,22 @@ function Hero() {
   const bg = neutrals(isDark).bg;
   const fg = neutrals(isDark).ink;
   const muted = neutrals(isDark).subtle;
-  const gridColor = isDark ? withAlpha(brand.green, 0.03) : "rgba(0,0,0,0.04)";
+  const gridColor = isDark ? withAlpha(accent.primary, 0.03) : "rgba(0,0,0,0.04)";
   const divider = neutrals(isDark).divider;
 
   /* Radial glow behind the wordmark */
   const glowColor = isDark
-    ? `radial-gradient(circle, ${withAlpha(brand.green, 0.08)} 0%, transparent 70%)`
-    : `radial-gradient(circle, ${withAlpha(brand.green, 0.06)} 0%, transparent 65%)`;
+    ? `radial-gradient(circle, ${withAlpha(accent.primary, 0.08)} 0%, transparent 70%)`
+    : `radial-gradient(circle, ${withAlpha(accent.primary, 0.06)} 0%, transparent 65%)`;
 
   const wordmarkStyle: React.CSSProperties = isDark
     ? {
-        color: brand.green,
-        filter: `drop-shadow(0 0 40px ${withAlpha(brand.green, 0.5)}) drop-shadow(0 0 80px ${withAlpha(brand.green, 0.2)})`,
+        color: accent.primary,
+        filter: `drop-shadow(0 0 40px ${withAlpha(accent.primary, 0.5)}) drop-shadow(0 0 80px ${withAlpha(accent.primary, 0.2)})`,
       }
     : {
         color: neutral.light.ink,
-        borderBottom: `6px solid ${brand.green}`,
+        borderBottom: `6px solid ${accent.primary}`,
         paddingBottom: "4px",
       };
 
@@ -165,11 +165,11 @@ function Hero() {
           style={{
             padding: "5px 16px",
             borderRadius: "2px",
-            backgroundColor: withAlpha(brand.green, isDark ? 0.08 : 0.12),
-            border: `1px solid ${withAlpha(brand.green, 0.3)}`,
+            backgroundColor: withAlpha(accent.primary, isDark ? 0.08 : 0.12),
+            border: `1px solid ${withAlpha(accent.primary, 0.3)}`,
             fontFamily: font.mono,
             fontSize: "0.68rem",
-            color: isDark ? brand.green : "#1a8c00",
+            color: isDark ? accent.primary : accent.primaryDeep,
             letterSpacing: "0.12em",
             textTransform: "uppercase",
           }}
@@ -214,14 +214,14 @@ function Hero() {
               fontFamily: font.sans,
               fontWeight: 600,
               fontSize: "0.85rem",
-              backgroundColor: brand.green,
-              color: neutral.light.ink,
+              backgroundColor: accent.primary,
+              color: accent.primaryOn,
               padding: "12px 28px",
               borderRadius: "3px",
               textDecoration: "none",
               letterSpacing: "0.04em",
               textTransform: "uppercase",
-              boxShadow: isDark ? `0 0 16px ${withAlpha(brand.green, 0.4)}` : `0 2px 12px ${withAlpha(brand.green, 0.35)}`,
+              boxShadow: isDark ? `0 0 16px ${withAlpha(accent.primary, 0.4)}` : `0 2px 12px ${withAlpha(accent.primary, 0.35)}`,
               transition: "box-shadow 0.15s ease",
             }}
           >
@@ -254,7 +254,7 @@ function Hero() {
           style={{ borderTop: `1px solid ${divider}` }}
         >
           {[
-            { value: "4", label: "couleurs néon" },
+            { value: "5", label: "couleurs néon" },
             { value: "3", label: "familles typo" },
             { value: "2", label: "thèmes" },
           ].map((stat) => (
@@ -263,8 +263,8 @@ function Hero() {
                 style={{
                   fontFamily: font.display,
                   fontSize: "2rem",
-                  color: brand.green,
-                  filter: isDark ? `drop-shadow(0 0 6px ${withAlpha(brand.green, 0.5)})` : "none",
+                  color: accent.primary,
+                  filter: isDark ? `drop-shadow(0 0 6px ${withAlpha(accent.primary, 0.5)})` : "none",
                   lineHeight: 1,
                 }}
               >
@@ -304,7 +304,7 @@ function Hero() {
           style={{
             width: 1,
             height: 30,
-            background: `linear-gradient(to bottom, ${brand.green}, transparent)`,
+            background: `linear-gradient(to bottom, ${accent.primary}, transparent)`,
           }}
         />
       </div>
@@ -348,7 +348,7 @@ function Footer() {
               textTransform: "uppercase",
               transition: "color 0.15s ease",
             }}
-            onMouseEnter={(e) => ((e.target as HTMLElement).style.color = brand.green)}
+            onMouseEnter={(e) => ((e.target as HTMLElement).style.color = accent.primary)}
             onMouseLeave={(e) => ((e.target as HTMLElement).style.color = linkColor)}
           >
             {link}

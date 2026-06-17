@@ -9,14 +9,40 @@
  * with the `--flewo-*` variables in theme.css.
  */
 
-/** Brand neon palette — identical in light and dark mode. */
+/** Brand palette — identical in light and dark mode. */
 export const brand = {
+  /** Electric violet — alternative primary, best contrast on white (~5:1, AA). */
+  violet: "#7C3AED",
+  /** Deepened violet for text on a light violet-tinted surface. */
+  violetDeep: "#5B21B6",
+  /** Original neon green — secondary accent (name origin, success, dark-mode glows). */
   green: "#39FF14",
   magenta: "#FF006E",
+  /** Deepened magenta for text on a light magenta-tinted surface. */
+  magentaDeep: "#B0004D",
   yellow: "#F9F002",
   cyan: "#00F5FF",
   /** Supporting accent (chart-5 / "Archivé" badge) — not a core neon. */
   purple: "#a855f7",
+} as const;
+
+/**
+ * Semantic accent roles. Re-theme the whole brand from this block — every inline
+ * component reads from it rather than a hardcoded neon.
+ *
+ * To switch primary to magenta, swap the three `primary*` lines to:
+ *   primary: brand.magenta, primaryOn: "#0a0a0a", primaryDeep: brand.magentaDeep
+ * (note: magenta is ~3.5:1 on white — below AA for small text — and collides
+ * with the magenta `--destructive` colour in theme.css.)
+ */
+export const accent = {
+  primary: brand.violet,
+  /** Text/ink placed ON the primary colour (picked for contrast: white on violet, dark on magenta). */
+  primaryOn: "#ffffff",
+  /** Deepened primary for text sitting on a light primary-tinted surface. */
+  primaryDeep: brand.violetDeep,
+  /** Secondary accent: the neon green. Success states, highlights, dark-mode glow. */
+  secondary: brand.green,
 } as const;
 
 /** Font families, ready to drop straight into a `fontFamily` style. */
@@ -69,7 +95,7 @@ export const neutrals = (isDark: boolean) => (isDark ? neutral.dark : neutral.li
 
 /**
  * Build an `rgba()` string from a hex colour and an alpha (0–1). Used to derive
- * brand-tinted glows/scrims from a single source, e.g. `withAlpha(brand.green, 0.08)`.
+ * brand-tinted glows/scrims from a single source, e.g. `withAlpha(accent.primary, 0.08)`.
  */
 export function withAlpha(hex: string, alpha: number): string {
   const h = hex.replace("#", "");
