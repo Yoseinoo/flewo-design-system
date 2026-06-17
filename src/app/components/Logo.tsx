@@ -1,0 +1,82 @@
+import { useTheme } from "./ThemeContext";
+
+interface LogoProps {
+  size?: "sm" | "md" | "lg" | "xl";
+  variant?: "full" | "mark";
+  forceColor?: string;
+}
+
+const sizes = {
+  sm: { mark: 28, wordmarkSize: "1.25rem" },
+  md: { mark: 40, wordmarkSize: "1.875rem" },
+  lg: { mark: 56, wordmarkSize: "3rem" },
+  xl: { mark: 80, wordmarkSize: "4.5rem" },
+};
+
+export function LogoMark({ size = 40, color = "#39FF14" }: { size?: number; color?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 40 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M20 2L38 20L20 38L2 20L20 2Z"
+        stroke={color}
+        strokeWidth="2"
+        fill="none"
+      />
+      <path
+        d="M13 12H27V16H17V19H25V23H17V28"
+        stroke={color}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      <circle cx="28" cy="27" r="2.5" fill={color} />
+    </svg>
+  );
+}
+
+export function Logo({ size = "md", variant = "full", forceColor }: LogoProps) {
+  const { isDark } = useTheme();
+  const s = sizes[size];
+
+  const markColor = forceColor ?? "#39FF14";
+  const wordColor = forceColor ?? (isDark ? "#39FF14" : "#0a0a0a");
+
+  const glowStyle = isDark
+    ? `drop-shadow(0 0 8px #39FF1480) drop-shadow(0 0 18px #39FF1430)`
+    : "none";
+
+  if (variant === "mark") {
+    return (
+      <div style={{ filter: isDark ? glowStyle : "none" }}>
+        <LogoMark size={s.mark} color={markColor} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-center gap-3">
+      <div style={{ filter: isDark ? glowStyle : "none" }}>
+        <LogoMark size={s.mark} color={markColor} />
+      </div>
+      <span
+        style={{
+          fontFamily: "'Righteous', sans-serif",
+          fontSize: s.wordmarkSize,
+          color: wordColor,
+          filter: isDark ? glowStyle : "none",
+          letterSpacing: "-0.02em",
+          lineHeight: 1,
+        }}
+      >
+        flewo
+      </span>
+    </div>
+  );
+}
